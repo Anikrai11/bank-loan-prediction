@@ -2,7 +2,7 @@
 
 Predict whether a bank loan application will be **Approved** or **Rejected** using Machine Learning.
 
-Built with Python, Scikit-Learn, Flask and Docker.
+Built with Python, Scikit-Learn and Docker.
 
 ### 🚀 Live Demo
 Deployed on Render - Coming Soon
@@ -10,14 +10,12 @@ Deployed on Render - Coming Soon
 ### ✨ Features
 - Loan Approval Prediction API
 - Trained on real bank loan dataset
-- Clean REST API with Flask
 - Fully Dockerized - runs anywhere
 - Interactive Swagger / Web UI
 
 ### 🛠️ Tech Stack
 - Python 3.11
 - Scikit-Learn
-- Flask
 - Docker
 - Pandas / NumPy
 
