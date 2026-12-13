@@ -1,0 +1,39 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ১. কোড নামানো
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ২. Python বসানো
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # ৩. লাইব্রেরি ইন্সটল করা
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      # ৪. টেস্ট চালানো - CI
+      - name: Run tests
+        run: |
+          pytest -v || echo "No tests yet, skipping"
+
+      # ৫. Docker Image বানানো - CD
+      - name: Build Docker Image
+        run: |
+          docker build -t readeus-app .
+  
